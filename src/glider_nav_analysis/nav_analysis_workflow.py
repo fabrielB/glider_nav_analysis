@@ -39,6 +39,7 @@ from pandas import (
 
 from disclose.utils.glider import plot_detections_with_nav_data
 from disclose.utils.visualisation import timeline
+from osekit.core.detection import Detection
 
 logger = logging.getLogger(__name__)
 
@@ -394,14 +395,11 @@ class NavAnalysis:
         return nav
 
     @cached_property
-    def detections(self) -> DataFrame:
+    def detections(self) -> list[Detection]:
         if self.config.detections_csv is None:
             msg = "detections_csv must be set in the NavConfig for this analysis."
             raise ValueError(msg)
-        return read_csv(
-            self.config.detections_csv,
-            parse_dates=["start_datetime", "end_datetime"],
-        )
+        return Detection.from_csv(self.config.detections_csv, parse_dates=["start_datetime", "end_datetime"])
 
     @cached_property
     def nav_interval(self) -> DataFrame:
@@ -659,7 +657,7 @@ _CONTOURS = _ROOT / "OHAGEODAMS" / "carto" / "layers" / "bathy_contours.shp"
 _M58 = _ROOT / "GLIDER" / "DATA" / "MISSION_58_OHAGEODAMS_2024"
 CAMPAIGN_2024 = NavConfig(
     name="M058_2024",
-    nav_csv=_M58 / "APRES_MISSION" / "NAV" / "nav24.csv",
+    nav_csv=_M58 / "APRES_MISSION" / "NAV" / "nav.csv",
     console_csv=_M58 / "APRES_MISSION" / "NAV" / "SEA034_M058.console.csv",
     detections_csv=_M58 / "ANALYSES" / "APLOSE" / "2024BF_sortedresults.csv",
     bathy_tif=_BATHY,
@@ -670,7 +668,7 @@ CAMPAIGN_2024 = NavConfig(
 _M60 = _ROOT / "GLIDER" / "DATA" / "MISSION_60_OHAGEODAMS_2025"
 CAMPAIGN_2025 = NavConfig(
     name="M060_2025",
-    nav_csv=_M60 / "APRES_MISSION" / "NAV" / "nav25.csv",
+    nav_csv=_M60 / "APRES_MISSION" / "NAV" / "nav.csv",
     console_csv=_M60 / "APRES_MISSION" / "NAV" / "SEA034_M060.console.csv",
     detections_csv=_M60 / "ANALYSES" / "APLOSE" / "2025BF_sortedresults.csv",
     bathy_tif=_BATHY,
@@ -680,7 +678,7 @@ CAMPAIGN_2025 = NavConfig(
 _M62 = _ROOT / "GLIDER" / "DATA" / "MISSION_62_OHAGEODAMS_2026"
 CAMPAIGN_2026 = NavConfig(
     name="M062_2026",
-    nav_csv=_M62 / "APRES_MISSION" / "NAV" / "nav26.csv",
+    nav_csv=_M62 / "APRES_MISSION" / "NAV" / "nav.csv",
     console_csv=_M62 / "APRES_MISSION" / "NAV" / "SEA034_M062.console.csv",
     detections_csv=_M62 / "PROCESSED" / "APLOSE" / "2026BF_sortedresults.csv",
     bathy_tif=_BATHY,
@@ -700,8 +698,8 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
 
     analysis = run(
-        CAMPAIGN_2026,
-        NavOutput.POSITIVE_BY_SPEED,
+        CAMPAIGN_2025,
+        NavOutput.TIMELINE,
         # NavOutput.POSITIVE_BY_DEPTH | NavOutput.POSITIVE_BY_SPEED | NavOutput.GPS_TRACK,
     )
     a=1
