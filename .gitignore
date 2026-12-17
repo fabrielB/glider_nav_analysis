@@ -1,0 +1,11 @@
+# Example content
+*.png
+*.tif
+*.csv
+*.npz
+*.h5
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+.env
