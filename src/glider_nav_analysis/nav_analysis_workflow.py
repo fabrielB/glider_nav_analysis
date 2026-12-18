@@ -659,7 +659,7 @@ CAMPAIGN_2024 = NavConfig(
     name="M058_2024",
     nav_csv=_M58 / "APRES_MISSION" / "NAV" / "nav.csv",
     console_csv=_M58 / "APRES_MISSION" / "NAV" / "SEA034_M058.console.csv",
-    detections_csv=_M58 / "ANALYSES" / "APLOSE" / "2024BF_sortedresults.csv",
+    detections_csv=_M58 / "ANALYSES" / "APLOSE" / "BF" / "2024BF_sortedresults.csv",
     bathy_tif=_BATHY,
     contours_shp=_CONTOURS,
     yo_min=4,
@@ -698,7 +698,7 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
 
     analysis = run(
-        CAMPAIGN_2025,
+        CAMPAIGN_2024,
         NavOutput.TIMELINE,
         # NavOutput.POSITIVE_BY_DEPTH | NavOutput.POSITIVE_BY_SPEED | NavOutput.GPS_TRACK,
     )
